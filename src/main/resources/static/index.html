@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main id="app">
+        <section id="login-page" class="login-layout page">
+            <div class="brand-panel">
+                <div>
+                    <h1>FitHub</h1>
+                    <p>Your stronger self starts here</p>
+                </div>
+            </div>
+            <div class="login-panel">
+                <form id="login-form" class="form-shell narrow-form">
+                    <h2>Welcome back</h2>
+                    <p class="muted">Sign in to continue your fitness journey</p>
+                    <label>Username<input id="login-username" required></label>
+                    <label>Password<input id="login-password" type="password" required></label>
+                    <div class="button-row">
+                        <button class="primary" type="submit">Login</button>
+                        <button class="secondary" type="button" data-action="register">New to FitHub? Register</button>
+                    </div>
+                    <p id="login-message" class="message"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="admin-page" class="page hidden">
+            <header class="topbar"><strong>FitHub Admin</strong><button class="dark" data-action="logout">Logout</button></header>
+            <div class="content">
+                <h2>Admin dashboard</h2>
+                <p id="admin-welcome" class="muted centered"></p>
+                <div class="management-actions">
+                    <button type="button" class="management-button" data-action="members-management">Members Management</button>
+                    <button type="button" class="management-button" data-action="trainers-management" onclick="openTrainersManagement()">Trainers Management</button>
+                    <button type="button" class="management-button" data-action="plans-management" onclick="openPlansManagement(); return false;">Membership Plans Management</button>
+                    <button type="button" class="management-button" data-action="memberships-management" onclick="openMembershipsManagement(); return false;">Memberships Management</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="members-page" class="page hidden">
+            <header class="topbar"><h2>Members Management</h2><button class="dark" data-action="admin-home">Back to Admin Home</button></header>
+            <div class="member-shell">
+                <p class="muted">Select an existing ID to view or edit its details.</p>
+                <form id="member-form" class="member-form">
+                    <label>Member ID<select id="member-id" required><option value="">Select member ID</option></select></label>
+                    <label>Full name<input id="member-name" required></label>
+                    <label>Gender<select id="member-gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                    <label>Date of birth<input id="member-dob" type="date" required></label>
+                    <label>Phone number<input id="member-phone" inputmode="numeric" required></label>
+                    <label>Email address<input id="member-email" type="email" required></label>
+                    <label>Password<input id="member-password" type="password" required></label>
+                    <label>Status<select id="member-status"><option>Active</option><option>Inactive</option></select></label>
+                    <label>Username<input id="member-username" required></label>
+                </form>
+                <div class="button-row actions">
+                    <button class="dark" data-action="update-member">Update</button>
+                    <button class="danger" data-action="delete-member">Delete</button>
+                    <button class="secondary" data-action="reset-member">Reset</button>
+                </div>
+                <p id="member-message" class="message"></p>
+            </div>
+        </section>
+
+        <section id="trainers-page" class="page hidden">
+            <header class="topbar"><h2>Trainers Management</h2><button class="dark" data-action="admin-home">Back to Admin Home</button></header>
+            <div class="member-shell">
+                <p class="muted">Enter trainer details to add a trainer. Select an existing Trainer ID to update or delete.</p>
+                <form id="trainer-form" class="member-form">
+                    <label>Trainer ID<select id="trainer-id"><option value="">Select trainer ID</option></select></label>
+                    <label>Full name<input id="trainer-name" required></label>
+                    <label>Gender<select id="trainer-gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                    <label>Phone number<input id="trainer-phone" inputmode="numeric" required></label>
+                    <label>Email address<input id="trainer-email" type="email" required></label>
+                    <label>Specialization<input id="trainer-specialization" required></label>
+                    <label>Salary<input id="trainer-salary" type="number" min="0.01" step="0.01" required></label>
+                    <label>Password<input id="trainer-password" type="password" required></label>
+                    <label>Status<select id="trainer-status"><option>Active</option><option>Inactive</option></select></label>
+                </form>
+                <div class="button-row actions">
+                    <button class="primary" data-action="add-trainer">Add</button>
+                    <button class="dark" data-action="update-trainer">Update</button>
+                    <button class="danger" data-action="delete-trainer">Delete</button>
+                    <button class="secondary" data-action="reset-trainer">Reset</button>
+                </div>
+                <p id="trainer-message" class="message"></p>
+            </div>
+        </section>
+
+        <section id="plans-page" class="page hidden">
+            <header class="topbar"><h2>Membership Plans Management</h2><button class="dark" data-action="admin-home">Back to Admin Home</button></header>
+            <div class="member-shell">
+                <p class="muted">Enter plan details to add a plan. Select an existing Plan ID to update or delete.</p>
+                <form id="plan-management-form" class="member-form">
+                    <label>Plan ID<select id="management-plan-id"><option value="">Select plan ID</option></select></label>
+                    <label>Plan name<input id="management-plan-name" required></label>
+                    <label>Duration in months<input id="management-plan-duration" type="number" min="1" step="1" required></label>
+                    <label>Price<input id="management-plan-price" type="number" min="0.01" step="0.01" required></label>
+                    <label>Description<textarea id="management-plan-description" rows="4" required></textarea></label>
+                </form>
+                <div class="button-row actions">
+                    <button class="primary" data-action="add-plan">Add</button>
+                    <button class="dark" data-action="update-plan">Update</button>
+                    <button class="danger" data-action="delete-plan">Delete</button>
+                    <button class="secondary" data-action="reset-plan-management">Reset</button>
+                </div>
+                <p id="plan-management-message" class="message"></p>
+            </div>
+        </section>
+
+        <section id="memberships-page" class="page hidden">
+            <header class="topbar"><h2>Memberships Management</h2><button class="dark" data-action="admin-home">Back to Admin Home</button></header>
+            <div class="member-shell">
+                <p class="muted">Select a Membership ID to view its details or assign an available trainer.</p>
+                <form id="membership-management-form" class="member-form">
+                    <label>Membership ID<select id="management-membership-id"><option value="">Select membership ID</option></select></label>
+                    <label>Member ID<input id="management-membership-member-id" readonly></label>
+                    <label>Member name<input id="management-membership-member-name" readonly></label>
+                    <label>Plan name<input id="management-membership-plan-name" readonly></label>
+                    <label>Start date<input id="management-membership-start-date" readonly></label>
+                    <label>End date<input id="management-membership-end-date" readonly></label>
+                    <label>Status<input id="management-membership-status" readonly></label>
+                    <label>Assigned Trainer ID<select id="management-membership-trainer-id"><option value="">No trainer assigned</option></select></label>
+                </form>
+                <div class="button-row actions">
+                    <button class="primary" data-action="assign-membership-trainer">Add Trainer</button>
+                    <button class="danger" data-action="delete-membership">Delete</button>
+                    <button class="secondary" data-action="reset-membership-management">Reset</button>
+                </div>
+                <p id="membership-management-message" class="message"></p>
+            </div>
+        </section>
+
+        <section id="register-page" class="page hidden">
+            <header class="topbar"><strong>FitHub</strong><span>Create your member account</span></header>
+            <form id="register-form" class="form-shell registration-form">
+                <h2>Create your member account</h2>
+                <div class="two-column">
+                    <label>Full name<input id="register-name" required></label>
+                    <label>Gender<select id="register-gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                    <label>Date of birth<input id="register-dob" type="date" required></label>
+                    <label>Phone number<input id="register-phone" required></label>
+                    <label>Email address<input id="register-email" type="email" required></label>
+                    <label>Username<input id="register-username" required></label>
+                    <label>Password<input id="register-password" type="password" required></label>
+                </div>
+                <p class="muted small">Use a valid email, exactly 10 phone digits, and a password of at least 5 characters.</p>
+                <div class="button-row"><button class="primary" type="submit">Register</button><button class="secondary" type="button" data-action="back-login">Back to Login</button></div>
+                <p id="register-message" class="message"></p>
+            </form>
+        </section>
+
+        <section id="home-page" class="page hidden">
+            <header class="topbar"><strong>FitHub</strong><button class="dark" data-action="logout">Logout</button></header>
+            <form class="form-shell" id="plan-form">
+                <h2>Choose your membership plan</h2>
+                <p id="member-welcome" class="muted"></p>
+                <div class="two-column">
+                    <label>Plan name<select id="plan-name"><option>Select a plan</option></select></label>
+                    <label>Price<input id="plan-price" readonly></label>
+                    <label>Start date and time<input id="plan-start" type="datetime-local"></label>
+                    <label>End date and time<input id="plan-end" type="datetime-local"></label>
+                    <label>Description<input id="plan-description" readonly></label>
+                </div>
+                <div class="button-row"><button class="primary" type="button" data-action="proceed-payment">Proceed</button><button class="secondary" type="button" data-action="reset-plan">Reset</button></div>
+                <p id="plan-message" class="message"></p>
+            </form>
+            <div class="button-row centered-actions"><button class="secondary" type="button" data-action="membership-history">Membership History</button></div>
+        </section>
+
+        <section id="history-page" class="page hidden">
+            <header class="topbar"><strong>FitHub</strong><button class="dark" data-action="back-home">Back to Home</button></header>
+            <div class="member-shell">
+                <h2>Membership History</h2>
+                <p class="muted">Your membership details and selected plan history.</p>
+                <div id="history-message" class="message"></div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <section id="payment-page" class="page hidden">
+            <header class="topbar"><strong>FitHub</strong><button class="dark" data-action="back-home">Back to Home</button></header>
+            <form class="form-shell registration-form" id="payment-form">
+                <h2>Payment</h2>
+                <p class="muted">Review your membership details before making the dummy payment.</p>
+                <div class="two-column">
+                    <label>Plan name<input id="payment-plan-name" readonly></label>
+                    <label>Amount<input id="payment-amount" readonly></label>
+                    <label>Duration<input id="payment-duration" readonly></label>
+                    <label>Start date<input id="payment-start" readonly></label>
+                    <label>End date<input id="payment-end" readonly></label>
+                </div>
+                <div class="button-row"><button class="primary" type="button" data-action="pay-membership">Pay</button></div>
+                <p id="payment-message" class="message"></p>
+            </form>
+        </section>
+
+        <section id="receipt-page" class="page hidden">
+            <div class="form-shell registration-form receipt">
+                <h2>Payment Successful</h2>
+                <p class="muted">Please take a screenshot of this receipt for your records.</p>
+                <div id="receipt-details"></div>
+                <div class="button-row"><button class="primary" type="button" data-action="back-home">Back to Home</button></div>
+            </div>
+        </section>
+    </main>
+    <script src="/js/app.js"></script>
+</body>
+</html>
